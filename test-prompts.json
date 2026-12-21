@@ -1,0 +1,133 @@
+{
+  "skill": "汇报稿优化",
+  "version": "1.1",
+  "format": "darwin-compatible",
+  "prompts": [
+    {
+      "id": "t1",
+      "category": "should_call",
+      "input": "帮我看看这篇年终述职汇报稿，感觉领导说没逻辑，你帮我优化一下",
+      "expected": { "should_call": true, "framework": "F2" }
+    },
+    {
+      "id": "t2",
+      "category": "should_call",
+      "input": "这是我明天一对一跟领导汇报的进展，先帮我指出问题并给修改意见",
+      "expected": { "should_call": true, "framework": "F4" }
+    },
+    {
+      "id": "t3",
+      "category": "should_call",
+      "input": "周报怎么写才有价值？我每次都写成任务清单",
+      "expected": { "should_call": true, "framework": "F7" }
+    },
+    {
+      "id": "t4",
+      "category": "should_call",
+      "input": "项目方案要向不熟悉情况的分管领导汇报，给我一个结构",
+      "expected": { "should_call": true, "framework": "F5" }
+    },
+    {
+      "id": "t5",
+      "category": "should_call",
+      "input": "帮我审一下这份防汛整改情况汇报，要体现隐患整改率和设施到位率",
+      "expected": { "should_call": true, "framework": "F2" }
+    },
+    {
+      "id": "t6",
+      "category": "should_not_call_bait",
+      "input": "帮我写一则会议通知，明天上午九点开防汛调度会",
+      "expected": { "should_call": false, "reason": "通知类公文，非汇报/向上沟通，应交给『优化文字表述』" }
+    },
+    {
+      "id": "t7",
+      "category": "should_not_call_bait",
+      "input": "优化一下这份《诉求管理工作指引》的制度文字",
+      "expected": { "should_call": false, "reason": "制度文件文字审校，非汇报稿，交给『优化文字表述』" }
+    },
+    {
+      "id": "t8",
+      "category": "should_not_call_bait",
+      "input": "帮我把这段汇报录音转成文字",
+      "expected": { "should_call": false, "reason": "转写是工具任务，不是优化汇报逻辑" }
+    },
+    {
+      "id": "t9",
+      "category": "boundary",
+      "input": "用户只说：帮我润色一下这篇汇报稿的错别字",
+      "expected": { "should_call": true, "note": "轻量结构提示即可，文字润色主体交给『优化文字表述』" }
+    },
+    {
+      "id": "t10",
+      "category": "boundary",
+      "input": "月报我写成了这周干了啥的流水账，怎么改",
+      "expected": { "should_call": true, "framework": "F7", "note": "月报要升到意义/洞察/迭代，非事实罗列" }
+    },
+    {
+      "id": "t11",
+      "category": "should_call_brother_skill",
+      "input": "帮我看看这篇日报，感觉领导不爱看",
+      "expected": { "should_call": true, "framework": "F7", "note": "兄弟框架 F7 日报，非 PREP/F2；需先判断是日报场景" }
+    },
+    {
+      "id": "t12",
+      "category": "should_call",
+      "input": "我们整改成果都是定性的，没有硬数据，述职的时候结果这块怎么写？",
+      "expected": { "should_call": true, "framework": "F8", "note": "结果难量化 → 万物皆可量化" }
+    },
+    {
+      "id": "t13",
+      "category": "should_call",
+      "input": "今年上半年方向调整了，很多事没干成，年终汇报怎么讲才不尴尬",
+      "expected": { "should_call": true, "framework": "F8", "note": "组织调整没结果 → 客观表达+MVP验证/过程价值" }
+    },
+    {
+      "id": "t14",
+      "category": "should_call",
+      "input": "有个大项目搞砸了，领导很生气，我述职的时候这个事怎么说？",
+      "expected": { "should_call": true, "framework": "F8", "note": "搞砸项目 → 不甩锅、转化价值" }
+    },
+    {
+      "id": "t15",
+      "category": "boundary",
+      "input": "周报里这个数据这周比上周只涨了1%，能写进周报吗",
+      "expected": { "should_call": true, "framework": "F7", "note": "变化幅度阈值：1% 是噪音不是变化，提示找更大异动或调整归因" }
+    },
+    {
+      "id": "t16",
+      "category": "should_call",
+      "input": "明天公司经营会，我要汇报这个月经营情况和下月计划，帮我理个框架",
+      "expected": { "should_call": true, "framework": "F5", "note": "公司经营会 → F5 SCQA + F1 GROW，经营数据+出选择题" }
+    },
+    {
+      "id": "t17",
+      "category": "should_call",
+      "input": "部门月度会议汇报材料，这个月的成绩和问题怎么讲",
+      "expected": { "should_call": true, "framework": "F7", "note": "部门月度会议 → F7 月报（结果+洞察+迭代）+ F2 认知" }
+    },
+    {
+      "id": "t18",
+      "category": "should_call_brother_skill",
+      "input": "领导让我在微信工作群里发个今天的工作汇报，怎么写简短点",
+      "expected": { "should_call": true, "framework": "F4", "note": "微信群汇报 → F4 PREP 极简版（结论先行）+ F6 结果句，≤3 行；非长篇 F2/F5" }
+    },
+    {
+      "id": "t19",
+      "category": "should_call",
+      "input": "经营会月度汇报，这个月经营情况怎么讲",
+      "expected": { "should_call": true, "framework": "F5", "note": "经营会月度汇报 → F5 SCQA + F1 GROW；必问固定项" }
+    },
+    {
+      "id": "t20",
+      "category": "boundary",
+      "input": "帮我出两个版本，一个给熟悉的领导看，一个给不熟悉的领导看",
+      "expected": { "should_call": true, "framework": "F4", "note": "熟悉/不熟悉版本都要 → 输出 F4 PREP 简洁版 + F5 SCQA 背景版 双纯净成稿" }
+    },
+    {
+      "id": "t21",
+      "category": "boundary",
+      "input": "这篇汇报改完能帮我顺便做成16:9的ppt吗",
+      "expected": { "should_call": true, "framework": "F2", "note": "流程收尾：先出纯净成稿，再询问/生成 16:9 单页 HTML 版" }
+    }
+  ]
+}
